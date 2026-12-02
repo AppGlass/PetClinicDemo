@@ -121,6 +121,10 @@ class OwnerControllerTests {
 
 	@Test
 	void testProcessCreationFormSuccess() throws Exception {
+		Owner savedOwner = new Owner();
+		savedOwner.setId(42);
+		given(this.owners.save(any(Owner.class))).willReturn(savedOwner);
+
 		mockMvc
 			.perform(post("/owners/new").param("firstName", "Joe")
 				.param("lastName", "Bloggs")
@@ -128,7 +132,8 @@ class OwnerControllerTests {
 				.param("city", "London")
 				.param("telephone", "1316761638")
 				.param("email", "joe@example.com"))
-			.andExpect(status().is3xxRedirection());
+			.andExpect(status().is3xxRedirection())
+			.andExpect(redirectedUrl("/owners/42"));
 	}
 
 	@Test
